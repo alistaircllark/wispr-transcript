@@ -1,0 +1,8 @@
+.DS_Store
+.env
+.env.*
+__pycache__/
+.venv/
+
+# Conversation transcripts stay local (see CLAUDE.md)
+transcripts/

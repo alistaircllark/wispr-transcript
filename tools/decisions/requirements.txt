@@ -1,0 +1,4 @@
+# log_decision.py renders text with a CommonMark parser before checking it
+markdown-it-py>=4,<5
+# decision times are recorded in America/Los_Angeles; tzdata supplies it where the system has no zone files
+tzdata

@@ -1,0 +1,10 @@
+#!/bin/sh
+# Refuse commits that would add transcripts or .env files, which must stay on this machine.
+# Turn on once per clone: git config core.hooksPath .githooks
+bad=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '(^|/)transcripts/|(^|/)\.env($|\.)')
+if [ -n "$bad" ]; then
+  echo "pre-commit: these files must stay local, so the commit is blocked:" >&2
+  echo "$bad" >&2
+  echo "Fix: git restore --staged <file>" >&2
+  exit 1
+fi
